@@ -39,7 +39,8 @@ blocking_issues:
 sdk_worked_well:
   - "createUseInstanceStoreState for Settings ↔ Render sync"
 sdk_frustrating: []     # Confusing or difficult SDK usage
-sdk_missing: []         # Methods/features you needed but weren't available
+sdk_missing:
+  - "The new instructions mention `@telemetryos/sdk/react/styles.css`, but v1.18.0 does not export that path; the React bundle injects the settings styles instead."         # Methods/features you needed but weren't available
 
 # Documentation
 docs_helpful:

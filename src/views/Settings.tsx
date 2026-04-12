@@ -102,8 +102,8 @@ export function Settings() {
       return null
     }
 
-    return buildGoogleSheetsEmbedUrl(parsedSheet, cellRange)
-  }, [parsedSheet, cellRange])
+    return buildGoogleSheetsEmbedUrl(parsedSheet, '')
+  }, [parsedSheet])
 
   useEffect(() => {
     if (!googleSheetsUrl.trim() || urlError || !embedValidationUrl) {
