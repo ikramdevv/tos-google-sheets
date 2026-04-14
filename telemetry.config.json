@@ -8,7 +8,7 @@
     "settings": "/settings"
   },
   "devServer": {
-    "runCommand": "vite --port 3000",
+    "runCommand": "npm run dev",
     "url": "http://localhost:3000"
   }
 }

@@ -30,3 +30,10 @@ yarn-error.log*
 
 # TelemetryOS Developer
 .telemetryos/
+
+
+.codex
+# codex.md
+
+# TelemetryOS Developer
+out/

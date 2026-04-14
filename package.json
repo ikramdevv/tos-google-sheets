@@ -4,7 +4,7 @@
   "description": "Displays a live Google Sheet on screen.",
   "author": "Ikram Bagban",
   "scripts": {
-    "dev": "tos serve",
+    "dev": "vite --port 3000",
     "build": "tsc && vite build"
   },
   "dependencies": {
@@ -14,8 +14,6 @@
     "react-router": "^7.9.1"
   },
   "devDependencies": {
-    "@rollup/plugin-typescript": "^12.1.2",
-    "@telemetryos/cli": "^1.16.0",
     "@types/node": "^22.15.3",
     "@types/react": "^19.1.12",
     "@types/react-dom": "^19.1.9",

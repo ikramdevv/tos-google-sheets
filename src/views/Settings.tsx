@@ -93,7 +93,7 @@ export function Settings() {
     ? null
     : 'Enter a valid Google Sheets URL with /spreadsheets/d/{id} or a published /spreadsheets/d/e/{id}/pubhtml link.'
   const refreshError = getRefreshInputError(refreshIntervalMinutes)
-  const [publishValidationStatus, setPublishValidationStatus] = useState<'idle' | 'checking' | 'valid' | 'invalid'>('idle')
+  const [publishValidationStatus, setPublishValidationStatus] = useState<'idle' | 'checking' | 'valid' | 'invalid' | 'unknown'>('idle')
   const [publishValidationError, setPublishValidationError] = useState<string | null>(null)
 
   const parsedSheet = useMemo(() => parseGoogleSheetsUrl(googleSheetsUrl), [googleSheetsUrl])
@@ -144,8 +144,9 @@ export function Settings() {
         }
       } catch {
         if (!isCancelled) {
-          setPublishValidationStatus('invalid')
-          setPublishValidationError('Unable to validate sheet accessibility right now. Check network access and publish status.')
+          setPublishValidationStatus('unknown')
+          setPublishValidationError(null)
+          setIsPublishedValid(true)
         }
       }
     }, SETTINGS_VALIDATION_DEBOUNCE_MS)
@@ -184,6 +185,9 @@ export function Settings() {
           )}
           {!urlError && publishValidationStatus === 'invalid' && publishValidationError && (
             <SettingsError>{publishValidationError}</SettingsError>
+          )}
+          {!urlError && publishValidationStatus === 'unknown' && (
+            <SettingsHint>Could not pre-check accessibility from this browser. The sheet will still load on the device if it is published to the web.</SettingsHint>
           )}
         </SettingsField>
 

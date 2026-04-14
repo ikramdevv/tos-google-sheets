@@ -23,8 +23,8 @@ stage_1_date: "2026-03-05"        # YYYY-MM-DD
 stage_1_hours: 2        #(stage 1 only)
 stage_2_date: "2026-03-13"        # YYYY-MM-DD
 stage_2_hours: 3        #(stage 2 only)
-stage_2_date: "2026-04-12"        # YYYY-MM-DD
-stage_2_hours: 1 1     #(stage 3 only)
+stage_3_date: "2026-04-14"        # YYYY-MM-DD
+stage_3_hours: 1     #(stage 3 only)
 total_hours: 6     #total (stage 1 + stage 2)
 complexity: "simple"          # simple | moderate | complex
 
